@@ -1,0 +1,26 @@
+:root{--bg:#0d1a28;--panel:#142638;--line:#25405c;--text:#e9f1f8;--mute:#8fa6bd;--acc:#5ec2ff;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#eef3f8;--panel:#fff;--line:#c9d6e3;--text:#10202f;--mute:#566b80;--acc:#0a6fb5;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Manrope",system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-size:19px}nav a{text-decoration:none;color:var(--mute);margin-left:22px}
+h1{font-size:clamp(46px,9vw,104px);line-height:.98;letter-spacing:-.04em;margin:9vh 0 22px;font-weight:800}
+.lead{color:var(--mute);max-width:520px;font-size:19px}
+h2{font-size:34px;letter-spacing:-.02em;margin:0 0 6px}
+section{padding:72px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:none;color:var(--text);padding:8px 16px;border-radius:99px}
+.tabs button[aria-pressed=true],.btn.p{background:var(--acc);border-color:var(--acc);color:#04121d;font-weight:700}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+a.card:hover{border-color:var(--acc)}
+.card h3{margin:0;font-size:21px}.card p{margin:0;color:var(--mute);font-size:15px}
+.type{color:var(--acc);font-size:14px;font-weight:700}.tags{font-size:13px;color:var(--mute);margin-top:auto}
+.empty{color:var(--mute);padding:30px 0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:15px}
+input,select,textarea{font:inherit;width:100%;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;margin:4px 0 14px}
+label{font-size:14px;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.msg{color:#ff8a8a;min-height:24px}

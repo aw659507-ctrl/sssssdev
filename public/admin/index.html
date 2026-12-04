@@ -1,0 +1,29 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Panel admina – szefdev</title><link rel="stylesheet" href="/style.css"></head><body><div class="wrap" style="max-width:720px">
+<nav><b>Panel admina</b><a href="/">Zobacz stronę</a></nav>
+<section id="login"><h2>Zaloguj się</h2><label for="pw">Hasło</label><input id="pw" type="password" autocomplete="current-password">
+<button class="btn p" id="go">Zaloguj</button><p class="msg" id="lm"></p></section>
+<section id="app" hidden style="padding-top:20px"><h2 id="ft">Dodaj projekt</h2>
+<label>Nazwa</label><input id="name"><label>Typ</label><select id="type"><option value="serwer">Serwer</option><option value="plugin">Plugin</option><option value="strona">Strona</option><option value="inne">Inne</option></select>
+<label>Opis</label><textarea id="desc" rows="3"></textarea><label>Link (opcjonalnie)</label><input id="url" placeholder="https://">
+<label>Tagi (po przecinku)</label><input id="tags" placeholder="Paper, Java, 300 graczy">
+<button class="btn p" id="save">Zapisz projekt</button> <button class="btn" id="cancel" hidden>Anuluj edycję</button><p class="msg" id="am"></p>
+<h2 style="margin-top:36px">Twoje projekty</h2><div id="list"></div></section></div>
+<script>
+let pw=sessionStorage.getItem("pw")||"",list=[],eid=null;const $=i=>document.getElementById(i);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api=(m,q="",b)=>fetch("/api/projects"+q,{method:m,headers:{"content-type":"application/json","x-admin-password":pw},body:b&&JSON.stringify(b)});
+async function load(){list=await (await fetch("/api/projects")).json();
+$("list").innerHTML=list.length?list.map(p=>`<div class="row"><span><b>${esc(p.name)}</b> <small>(${p.type})</small></span><span><button class="btn" data-e="${p.id}">Edytuj</button> <button class="btn" data-d="${p.id}">Usuń</button></span></div>`).join(""):'<p class="empty">Brak projektów. Dodaj pierwszy powyżej.</p>'}
+function reset(){eid=null;["name","desc","url","tags"].forEach(i=>$(i).value="");$("ft").textContent="Dodaj projekt";$("cancel").hidden=true}
+async function enter(){const r=await api("POST","",{});// test hasła (pusta nazwa => 400, złe hasło => 401)
+if(r.status===401){$("lm").textContent="Złe hasło. Sprawdź ADMIN_PASSWORD w Cloudflare.";sessionStorage.removeItem("pw");return}
+sessionStorage.setItem("pw",pw);$("login").hidden=true;$("app").hidden=false;load()}
+$("go").onclick=()=>{pw=$("pw").value;enter()};$("pw").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("save").onclick=async()=>{const r=await api("POST","",{id:eid,name:$("name").value,type:$("type").value,desc:$("desc").value,url:$("url").value,tags:$("tags").value});
+if(r.ok){$("am").textContent="";reset();load()}else $("am").textContent=(await r.json()).error};
+$("cancel").onclick=reset;
+$("list").onclick=async e=>{const d=e.target.dataset;if(d.d&&confirm("Usunąć ten projekt?")){await api("DELETE","?id="+d.d);load()}
+if(d.e){const p=list.find(x=>x.id===d.e);eid=p.id;["name","type","desc","url","tags"].forEach(i=>$(i).value=p[i]||"");$("ft").textContent="Edytuj projekt";$("cancel").hidden=false;scrollTo(0,0)}};
+if(pw)enter();
+</script></body></html>

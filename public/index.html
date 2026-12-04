@@ -1,0 +1,19 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>szefdev – serwery, pluginy i projekty</title><meta name="description" content="Portfolio szefdev: serwery Minecraft, pluginy i strony, które zbudowałem.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+<link rel="stylesheet" href="/style.css"></head><body><div class="wrap">
+<nav><b>szefdev</b><span><a href="#projekty">Projekty</a><a href="#kontakt">Kontakt</a></span></nav>
+<header><h1>Serwery, które działają.</h1><p class="lead">Buduję serwery, pluginy i strony. Wszystko poniżej zrobiłem sam i dalej rozwijam.</p></header>
+<section id="projekty"><h2>Projekty</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+<section id="kontakt"><h2>Kontakt</h2><p class="lead">Masz pomysł na serwer albo plugin? Napisz na Discordzie: <b>szefdevv</b></p></section>
+<footer>© 2026 szefdev.cyou</footer></div>
+<script>
+const T={all:"Wszystko",serwer:"Serwery",plugin:"Pluginy",strona:"Strony",inne:"Inne"};let data=[],f="all";
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){document.getElementById("tabs").innerHTML=Object.entries(T).map(([k,v])=>`<button aria-pressed="${k===f}" data-k="${k}">${v}</button>`).join("");
+const l=data.filter(p=>f==="all"||p.type===f);
+document.getElementById("grid").innerHTML=l.length?l.map(p=>{const i=`<span class="type">${T[p.type]||p.type}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><span class="tags">${esc(p.tags)}</span>`;
+return p.url?`<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${i}</a>`:`<div class="card">${i}</div>`}).join(""):'<p class="empty">Nic tu jeszcze nie ma. Dodaj projekty w /admin.</p>'}
+document.getElementById("tabs").onclick=e=>{if(e.target.dataset.k){f=e.target.dataset.k;draw()}};
+fetch("/api/projects").then(r=>r.json()).then(d=>{data=d;draw()}).catch(draw);draw();
+</script></body></html>
